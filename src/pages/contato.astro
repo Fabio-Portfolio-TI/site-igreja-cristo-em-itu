@@ -1,0 +1,335 @@
+---
+import Base from "../layouts/Base.astro";
+import Icone from "../components/Icone.astro";
+import { igreja, formularios, atendimento, duvidas } from "../data/conteudo.js";
+
+const duvidasContato = duvidas.filter((item) =>
+  ["A igreja tem WhatsApp?", "O prédio tem acessibilidade?", "Preciso avisar que vou?", "Como devo me vestir?"].includes(
+    item.pergunta,
+  ),
+);
+
+const cuidados = [
+  {
+    icone: "estacionamento",
+    titulo: "Estacionamento",
+    texto: "Vagas nas imediações e ao longo da avenida, com espaço para embarque e desembarque.",
+  },
+  {
+    icone: "acessibilidade",
+    titulo: "Acessibilidade",
+    texto: "Entrada em nível, corredores amplos, banheiro adaptado e assentos reservados.",
+  },
+  {
+    icone: "pessoas",
+    titulo: "Famílias com crianças",
+    texto: "Atividades durante o culto e equipe preparada para receber os pequenos.",
+  },
+];
+---
+
+<Base
+  titulo="Contato"
+  descricao="Fale com a Igreja de Cristo em Itu, tire dúvidas ou envie um pedido de oração."
+>
+  <section class="relative overflow-hidden bg-navy text-white">
+    <div class="pattern-cross absolute inset-0 opacity-50"></div>
+    <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+      <p class="text-xs uppercase tracking-[0.2em] text-gold">Contato</p>
+      <h1 class="mt-4 max-w-2xl font-display text-4xl leading-tight text-gold sm:text-5xl">
+        Fale com a gente
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-white/85">
+        Dúvidas, visitas, pedidos de oração ou vontade de servir. Será um prazer conversar.
+      </p>
+    </div>
+  </section>
+
+  <!-- Canais -->
+  <section class="border-b border-navy/10 bg-white">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:grid-cols-2 lg:grid-cols-4 sm:px-6">
+      <a href={`tel:+55${igreja.telefone.replace(/\D/g, "")}`} class="flex items-start gap-3 rounded-2xl p-3 transition hover:bg-cream">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream text-leaf"><Icone nome="telefone" /></span>
+        <div>
+          <p class="text-xs uppercase tracking-[0.15em] text-ink/50">Telefone fixo</p>
+          <p class="font-semibold text-navy">{igreja.telefone}</p>
+          <p class="text-xs text-ink/55">Sem WhatsApp</p>
+        </div>
+      </a>
+      <a href={`mailto:${igreja.email}`} class="flex items-start gap-3 rounded-2xl p-3 transition hover:bg-cream">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream text-leaf"><Icone nome="email" /></span>
+        <div>
+          <p class="text-xs uppercase tracking-[0.15em] text-ink/50">E-mail</p>
+          <p class="font-semibold break-all text-navy">{igreja.email}</p>
+          <p class="text-xs text-ink/55">Resposta em até 2 dias úteis</p>
+        </div>
+      </a>
+      <a href={igreja.instagram} target="_blank" rel="noopener" class="flex items-start gap-3 rounded-2xl p-3 transition hover:bg-cream">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream text-leaf"><Icone nome="instagram" /></span>
+        <div>
+          <p class="text-xs uppercase tracking-[0.15em] text-ink/50">Instagram</p>
+          <p class="font-semibold text-navy">@cristoemitu</p>
+          <p class="text-xs text-ink/55">Avisos e novidades</p>
+        </div>
+      </a>
+      <a href={igreja.youtube} target="_blank" rel="noopener" class="flex items-start gap-3 rounded-2xl p-3 transition hover:bg-cream">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream text-leaf"><Icone nome="youtube" /></span>
+        <div>
+          <p class="text-xs uppercase tracking-[0.15em] text-ink/50">Culto online</p>
+          <p class="font-semibold text-navy">{igreja.youtubeNome}</p>
+          <p class="text-xs text-ink/55">Domingos, às 10h</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1.15fr_1fr] md:py-20">
+    <div>
+      <h2 class="font-display text-3xl text-navy">Envie uma mensagem</h2>
+      <p class="mt-3 text-sm text-ink/70">
+        Respondemos em até dois dias úteis. Os campos com * são obrigatórios.
+      </p>
+
+      <form
+        class="mt-6 space-y-5"
+        action={formularios.mensagem}
+        method="POST"
+        data-formulario
+        data-contato-email={igreja.email}
+      >
+        <input type="hidden" name="_subject" value="Nova mensagem pelo site" />
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block">
+            <span class="text-sm font-semibold text-navy">Nome *</span>
+            <input
+              type="text"
+              name="nome"
+              required
+              autocomplete="name"
+              class="mt-2 w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm focus:border-navy"
+            />
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold text-navy">E-mail *</span>
+            <input
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              class="mt-2 w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm focus:border-navy"
+            />
+          </label>
+        </div>
+
+        <label class="block">
+          <span class="text-sm font-semibold text-navy">Telefone (opcional)</span>
+          <input
+            type="tel"
+            name="telefone"
+            autocomplete="tel"
+            placeholder="(11) 9 0000-0000"
+            class="mt-2 w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm focus:border-navy"
+          />
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-semibold text-navy">Assunto</span>
+          <select
+            name="assunto"
+            class="mt-2 w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm focus:border-navy"
+          >
+            <option>Quero visitar a igreja</option>
+            <option>Dúvida sobre os cultos</option>
+            <option>Quero servir como voluntário</option>
+            <option>Ação social / doações</option>
+            <option>Outro assunto</option>
+          </select>
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-semibold text-navy">Mensagem *</span>
+          <textarea
+            name="mensagem"
+            rows="5"
+            required
+            class="mt-2 w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm focus:border-navy"></textarea>
+        </label>
+
+        <label class="flex items-start gap-3 text-xs text-ink/60">
+          <input type="checkbox" name="consentimento" required class="mt-0.5 h-4 w-4" />
+          <span>
+            Autorizo o uso dos meus dados apenas para responder a este contato, conforme a
+            Lei Geral de Proteção de Dados (LGPD).
+          </span>
+        </label>
+
+        <p data-aviso class="hidden rounded-xl bg-gold/20 px-4 py-3 text-sm text-navy"></p>
+
+        <button
+          type="submit"
+          class="inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3 font-semibold text-white transition hover:bg-brand"
+        >
+          Enviar mensagem
+          <Icone nome="seta" tamanho="h-4 w-4" />
+        </button>
+      </form>
+    </div>
+
+    <aside class="space-y-6">
+      <div class="rounded-3xl bg-white p-7 shadow-sm">
+        <h2 class="font-display text-xl text-navy">Secretaria e atendimento</h2>
+        <dl class="mt-4 space-y-2 text-sm">
+          {
+            atendimento.map((item) => (
+              <div class="flex justify-between gap-4 border-b border-navy/10 pb-2 last:border-0">
+                <dt class="text-ink/70">{item.dia}</dt>
+                <dd class="font-semibold text-navy">{item.horario}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <h2 class="mt-6 font-display text-xl text-navy">Endereço</h2>
+        <p class="mt-3 text-sm leading-relaxed text-ink/75">
+          {igreja.endereco.rua}<br />
+          {igreja.endereco.bairro} — {igreja.endereco.cidade}/{igreja.endereco.estado}<br />
+          CEP {igreja.endereco.cep}
+        </p>
+        <p class="mt-3 text-xs text-ink/50">CNPJ {igreja.cnpj}</p>
+      </div>
+
+      <div class="rounded-3xl bg-navy p-7 text-white">
+        <h2 class="font-display text-xl text-gold">Pedido de oração</h2>
+        <p class="mt-3 text-sm text-white/80">
+          Escreva com liberdade. Seu pedido é lido apenas pela equipe pastoral e não é
+          publicado em nenhum lugar.
+        </p>
+
+        <form
+          class="mt-5 space-y-4"
+          action={formularios.oracao}
+          method="POST"
+          data-formulario
+          data-contato-email={igreja.email}
+        >
+          <input type="hidden" name="_subject" value="Pedido de oração pelo site" />
+          <label class="block">
+            <span class="text-sm font-semibold text-white/90">Seu nome (pode ser só o primeiro)</span>
+            <input
+              type="text"
+              name="nome"
+              autocomplete="given-name"
+              class="mt-2 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-gold"
+            />
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold text-white/90">Pedido *</span>
+            <textarea
+              name="pedido"
+              rows="4"
+              required
+              class="mt-2 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-gold"></textarea>
+          </label>
+          <label class="flex items-start gap-3 text-xs text-white/60">
+            <input type="checkbox" name="consentimento" required class="mt-0.5 h-4 w-4" />
+            <span>Entendo que este texto será tratado com sigilo pela liderança da igreja.</span>
+          </label>
+          <p data-aviso class="hidden rounded-xl bg-gold/20 px-4 py-3 text-sm text-white"></p>
+          <button
+            type="submit"
+            class="w-full rounded-full bg-gold px-6 py-3 font-semibold text-navy-deep transition hover:bg-gold-dark"
+          >
+            Enviar pedido
+          </button>
+        </form>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Ponto de encontro -->
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-10 md:grid-cols-2 md:items-center">
+        <div class="overflow-hidden rounded-3xl border border-navy/10 shadow-lg">
+          <iframe
+            src={igreja.mapa.embed}
+            title="Mapa da Igreja de Cristo em Itu"
+            class="h-80 w-full md:h-[400px]"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Nosso ponto de encontro</p>
+          <h2 class="mt-3 font-display text-3xl text-navy sm:text-4xl">Como é a chegada</h2>
+          <p class="mt-3 text-ink/70">
+            O templo fica no Jardim Paraíso II, com acesso fácil para quem vem de Itu e das
+            cidades vizinhas. No domingo, os portões abrem às 9h15.
+          </p>
+          <ul class="mt-6 space-y-4">
+            {
+              cuidados.map((item) => (
+                <li class="flex gap-3">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream text-leaf">
+                    <Icone nome={item.icone} tamanho="h-5 w-5" />
+                  </span>
+                  <div>
+                    <p class="font-semibold text-navy">{item.titulo}</p>
+                    <p class="text-sm text-ink/65">{item.texto}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href={igreja.mapa.google} target="_blank" rel="noopener" class="rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand">
+              Google Maps
+            </a>
+            <a href={igreja.mapa.waze} target="_blank" rel="noopener" class="rounded-full border border-navy/20 px-5 py-2.5 text-sm font-semibold text-navy hover:border-navy">
+              Waze
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dúvidas de contato -->
+  <section class="mx-auto max-w-4xl px-4 py-16 sm:px-6 md:py-20">
+    <h2 class="font-display text-3xl text-navy sm:text-4xl">Perguntas sobre contato e atendimento</h2>
+    <div class="mt-6 divide-y divide-navy/10 rounded-2xl border border-navy/10 bg-white">
+      {
+        duvidasContato.map((item) => (
+          <details class="group px-6 py-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-navy">
+              {item.pergunta}
+              <span class="text-gold transition group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-ink/70">{item.resposta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <script>
+    // Enquanto o formulário não estiver ligado ao Formspree, avisa a pessoa
+    // e oferece o e-mail da igreja — assim ninguém fica sem resposta.
+    const formularios = document.querySelectorAll<HTMLFormElement>("[data-formulario]");
+
+    formularios.forEach((form) => {
+      const aviso = form.querySelector<HTMLElement>("[data-aviso]");
+      form.addEventListener("submit", (evento) => {
+        const acao = form.getAttribute("action") ?? "";
+        if (acao.includes("SEU-CODIGO")) {
+          evento.preventDefault();
+          if (aviso) {
+            const email = form.dataset.contatoEmail ?? "";
+            aviso.innerHTML = `O envio pelo site ainda está sendo configurado. Por favor, escreva para <a class="underline" href="mailto:${email}">${email}</a> — respondemos em até dois dias úteis.`;
+            aviso.classList.remove("hidden");
+            aviso.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      });
+    });
+  </script>
+</Base>

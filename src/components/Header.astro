@@ -1,0 +1,127 @@
+---
+import Icone from "./Icone.astro";
+import { igreja, navegacao } from "../data/conteudo.js";
+
+const caminho = Astro.url.pathname;
+const estaAtivo = (href: string) =>
+  href === "/" ? caminho === "/" : caminho.startsWith(href);
+---
+
+<!-- Faixa de informações rápidas -->
+<div class="hidden bg-navy-deep text-white/70 md:block">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-2 text-xs">
+    <p class="flex items-center gap-2">
+      <Icone nome="pin" tamanho="h-3.5 w-3.5 text-gold" />
+      {igreja.endereco.rua} — {igreja.endereco.bairro}, {igreja.endereco.cidade}/{igreja.endereco.estado}
+    </p>
+    <div class="flex items-center gap-5">
+      <p class="flex items-center gap-2">
+        <Icone nome="horario" tamanho="h-3.5 w-3.5 text-gold" />
+        Domingo, 10h · portões às 9h15
+      </p>
+      <a
+        href={`tel:+55${igreja.telefone.replace(/\D/g, "")}`}
+        class="flex items-center gap-2 hover:text-gold"
+      >
+        <Icone nome="telefone" tamanho="h-3.5 w-3.5 text-gold" />
+        {igreja.telefone}
+      </a>
+    </div>
+  </div>
+</div>
+
+<header class="sticky top-0 z-50 border-b border-white/10 bg-navy/95 text-white backdrop-blur">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+    <a href="/" class="flex items-center gap-3" aria-label={`${igreja.nome} — página inicial`}>
+      <img
+        src="/images/logo.png"
+        alt=""
+        width="52"
+        height="52"
+        class="h-12 w-12 rounded-full bg-white/5 p-0.5"
+      />
+      <span class="leading-tight">
+        <span class="block font-display text-base font-semibold sm:text-lg">Igreja de Cristo</span>
+        <span class="block text-[11px] uppercase tracking-[0.18em] text-gold/90">em Itu</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Menu principal">
+      {
+        navegacao.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              "rounded-full px-3 py-2 text-sm font-medium transition",
+              estaAtivo(item.href)
+                ? "bg-white/10 text-gold"
+                : "text-white/80 hover:bg-white/10 hover:text-white",
+            ]}
+            aria-current={estaAtivo(item.href) ? "page" : undefined}
+          >
+            {item.rotulo}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a
+        href="/visite"
+        class="hidden rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-navy-deep transition hover:bg-gold-dark sm:inline-block"
+        >Planeje sua visita</a
+      >
+
+      <button
+        type="button"
+        id="botao-menu"
+        class="rounded-lg border border-white/20 p-2 lg:hidden"
+        aria-expanded="false"
+        aria-controls="menu-mobile"
+        aria-label="Abrir menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="menu-mobile" class="hidden border-t border-white/10 bg-navy-deep lg:hidden" aria-label="Menu principal (celular)">
+    <ul class="mx-auto max-w-6xl px-4 py-2 sm:px-6">
+      {
+        navegacao.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                "block rounded-lg px-3 py-3 text-base",
+                estaAtivo(item.href) ? "text-gold" : "text-white/85",
+              ]}
+              aria-current={estaAtivo(item.href) ? "page" : undefined}
+            >
+              {item.rotulo}
+            </a>
+          </li>
+        ))
+      }
+      <li class="py-2">
+        <a href="/visite" class="block rounded-full bg-gold px-4 py-3 text-center font-semibold text-navy-deep">
+          Planeje sua visita
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const botao = document.getElementById("botao-menu");
+  const menu = document.getElementById("menu-mobile");
+
+  botao?.addEventListener("click", () => {
+    const aberto = botao.getAttribute("aria-expanded") === "true";
+    botao.setAttribute("aria-expanded", String(!aberto));
+    botao.setAttribute("aria-label", aberto ? "Abrir menu" : "Fechar menu");
+    menu?.classList.toggle("hidden", aberto);
+  });
+</script>

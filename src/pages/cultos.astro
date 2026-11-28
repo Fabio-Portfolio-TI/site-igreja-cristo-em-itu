@@ -1,0 +1,252 @@
+---
+import Base from "../layouts/Base.astro";
+import Icone from "../components/Icone.astro";
+import { igreja, cultos, experiencia, acesso } from "../data/conteudo.js";
+
+const agenda = [
+  { hora: "9h15", titulo: "Portões abertos", texto: "Café, recepção e tempo para chegar com calma." },
+  { hora: "10h", titulo: "Início do culto", texto: "Louvor, oração e leitura da Palavra." },
+  { hora: "10h30", titulo: "Mensagem", texto: "Exposição bíblica, com aplicação para a vida." },
+  { hora: "11h30", titulo: "Fim e comunhão", texto: "Ficamos conversando — o café é por nossa conta." },
+];
+---
+
+<Base
+  titulo="Cultos"
+  descricao="Horários dos cultos da Igreja de Cristo em Itu: domingo às 10h, encontros de oração e jovens."
+>
+  <section class="relative overflow-hidden bg-navy text-white">
+    <div class="pattern-cross absolute inset-0 opacity-50"></div>
+    <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+      <p class="text-xs uppercase tracking-[0.2em] text-gold">Programação</p>
+      <h1 class="mt-4 max-w-2xl font-display text-4xl leading-tight text-gold sm:text-5xl">
+        Nossos encontros
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-white/85">
+        Os portões abrem antes do culto de domingo. Chegue cedo, tome um café e fique à vontade.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-2 text-sm">
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-white/80">
+          <Icone nome="horario" tamanho="h-4 w-4 text-gold" /> Domingo, 10h
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-white/80">
+          <Icone nome="pin" tamanho="h-4 w-4 text-gold" /> Jd. Paraíso II, Itu/SP
+        </span>
+        <span class="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-white/80">
+          <Icone nome="pessoas" tamanho="h-4 w-4 text-gold" /> Todas as idades
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programação -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+    <h2 class="font-display text-3xl text-navy sm:text-4xl">Programação congregacional</h2>
+    <p class="mt-3 max-w-2xl text-ink/70">
+      Os horários abaixo são provisórios, com exceção do culto de domingo, que acontece às 10h.
+      Confirme os demais encontros com a secretaria.
+    </p>
+
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {
+        cultos.map((culto) => (
+          <article
+            class:list={[
+              "flex flex-col rounded-3xl border p-7",
+              culto.destaque ? "border-navy bg-navy text-white" : "border-navy/10 bg-white text-ink",
+            ]}
+          >
+            <p
+              class:list={[
+                "text-xs font-semibold uppercase tracking-[0.18em]",
+                culto.destaque ? "text-gold" : "text-leaf",
+              ]}
+            >
+              {culto.dia}
+            </p>
+            <p
+              class:list={[
+                "mt-2 font-display text-4xl",
+                culto.destaque ? "text-gold" : "text-navy",
+              ]}
+            >
+              {culto.horario}
+            </p>
+            <h3 class:list={["mt-3 text-lg font-semibold", culto.destaque ? "text-white" : "text-navy"]}>
+              {culto.titulo}
+            </h3>
+            <p class:list={["mt-2 flex-1 text-sm leading-relaxed", culto.destaque ? "text-white/80" : "text-ink/70"]}>
+              {culto.descricao}
+            </p>
+            <dl
+              class:list={[
+                "mt-5 space-y-1 border-t pt-4 text-xs",
+                culto.destaque ? "border-white/15 text-white/60" : "border-navy/10 text-ink/55",
+              ]}
+            >
+              <div class="flex justify-between gap-3"><dt>Duração</dt><dd>{culto.duracao}</dd></div>
+              <div class="flex justify-between gap-3"><dt>Público</dt><dd>{culto.publico}</dd></div>
+            </dl>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mt-6 flex items-start gap-2 rounded-2xl border border-navy/10 bg-white px-5 py-4 text-sm text-ink/65">
+      <Icone nome="calendario" tamanho="mt-0.5 h-4 w-4 shrink-0 text-leaf" />
+      <span>
+        Para confirmar horários desta semana, fale com a secretaria pelo telefone
+        <a class="font-semibold text-navy hover:underline" href={`tel:+55${igreja.telefone.replace(/\D/g, "")}`}>{igreja.telefone}</a>
+        ou visite a página de <a class="font-semibold text-navy hover:underline" href="/contato">contato</a>.
+      </span>
+    </p>
+  </section>
+
+  <!-- O que esperar -->
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-[1fr_1fr] md:items-start">
+      <div class="md:sticky md:top-28">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">O que esperar</p>
+        <h2 class="mt-3 font-display text-3xl text-navy sm:text-4xl">
+          Como é o nosso culto
+        </h2>
+        <p class="mt-3 text-ink/70">
+          Simples, participativo e centrado na Bíblia. Nada de plateia: todos são bem-vindos a
+          cantar, orar e ouvir com a gente.
+        </p>
+        <img
+          src="/images/congregacao.jpg"
+          alt="Congregação reunida no salão da igreja"
+          width="1184"
+          height="880"
+          class="mt-7 aspect-[4/3] w-full rounded-3xl object-cover shadow-lg"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        {
+          experiencia.map((item, i) => (
+            <article class="rounded-2xl border border-navy/10 bg-cream p-6">
+              <span class="font-display text-2xl text-gold-dark">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="mt-2 font-display text-lg text-navy">{item.titulo}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink/70">{item.texto}</p>
+            </article>
+          ))
+        }
+
+        <a href="/visite" class="flex items-center justify-between gap-3 rounded-2xl bg-navy p-6 text-white sm:col-span-2">
+          <span>
+            <span class="block font-display text-lg text-gold">Primeira vez conosco?</span>
+            <span class="mt-1 block text-sm text-white/70">Veja como chegar, onde estacionar e o que vestir.</span>
+          </span>
+          <Icone nome="seta" tamanho="h-5 w-5 shrink-0 text-gold" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Agenda do domingo -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="grid gap-10 md:grid-cols-[1fr_1.15fr] md:items-center">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Passo a passo</p>
+        <h2 class="mt-3 font-display text-3xl text-navy sm:text-4xl">O domingo, hora a hora</h2>
+        <p class="mt-3 text-ink/70">
+          Se você chegar atrasado, não tem problema: entre com tranquilidade e sente-se onde
+          preferir.
+        </p>
+        <a href="/visite" class="mt-6 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 font-semibold text-white hover:bg-brand">
+          Planejar minha visita
+          <Icone nome="seta" tamanho="h-4 w-4" />
+        </a>
+      </div>
+
+      <ol class="relative space-y-4 border-l border-navy/15 pl-6">
+        {
+          agenda.map((item) => (
+            <li class="relative">
+              <span class="absolute -left-[31px] top-1 grid h-3 w-3 place-items-center rounded-full border-2 border-leaf bg-cream" />
+              <p class="font-display text-xl text-navy">{item.hora}</p>
+              <p class="font-semibold text-navy/90">{item.titulo}</p>
+              <p class="text-sm text-ink/65">{item.texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Localização e acesso -->
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-10 md:grid-cols-[1.1fr_1fr] md:items-center">
+        <div class="overflow-hidden rounded-3xl border border-navy/10 shadow-lg">
+          <iframe
+            src={igreja.mapa.embed}
+            title="Mapa da Igreja de Cristo em Itu"
+            class="h-80 w-full md:h-[420px]"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Fácil acesso</p>
+          <h2 class="mt-3 font-display text-3xl text-navy sm:text-4xl">Templo em Itu</h2>
+          <p class="mt-3 text-ink/75">
+            {igreja.endereco.rua} — {igreja.endereco.bairro}<br />
+            {igreja.endereco.cidade}/{igreja.endereco.estado} — CEP {igreja.endereco.cep}
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href={igreja.mapa.google} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand">
+              <Icone nome="pin" tamanho="h-4 w-4" /> Google Maps
+            </a>
+            <a href={igreja.mapa.waze} target="_blank" rel="noopener" class="rounded-full border border-navy/20 px-5 py-2.5 text-sm font-semibold text-navy hover:border-navy">
+              Waze
+            </a>
+            <a href={`tel:+55${igreja.telefone.replace(/\D/g, "")}`} class="rounded-full border border-navy/20 px-5 py-2.5 text-sm font-semibold text-navy hover:border-navy">
+              Ligar para a secretaria
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          acesso.map((item) => (
+            <div class="rounded-2xl border border-navy/10 bg-cream p-6">
+              <span class="grid h-10 w-10 place-items-center rounded-xl bg-white text-leaf shadow-sm">
+                <Icone nome={item.icone} tamanho="h-5 w-5" />
+              </span>
+              <h3 class="mt-4 font-display text-base text-navy">{item.titulo}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-ink/70">{item.texto}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Culto online -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="grid gap-6 rounded-3xl bg-navy-deep p-8 text-white sm:p-10 md:grid-cols-2 md:items-center">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Culto online</p>
+        <h2 class="mt-3 font-display text-3xl">Não pode comparecer?</h2>
+        <p class="mt-3 text-white/80">
+          As mensagens ficam disponíveis no canal {igreja.youtubeNome}. Você também pode pedir
+          oração pelo formulário — é sigiloso.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 md:justify-end">
+        <a href={igreja.youtube} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-semibold text-navy-deep hover:bg-gold-dark">
+          <Icone nome="youtube" tamanho="h-4 w-4" /> Assistir no YouTube
+        </a>
+        <a href="/contato" class="rounded-full border border-white/30 px-6 py-3 font-semibold hover:border-gold hover:text-gold">
+          Pedir oração
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

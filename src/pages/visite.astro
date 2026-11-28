@@ -1,0 +1,359 @@
+---
+import Base from "../layouts/Base.astro";
+import Icone from "../components/Icone.astro";
+import { igreja, cultos, duvidas } from "../data/conteudo.js";
+import { primeiraVisita, acesso } from "../data/conteudo.js";
+
+const endereco = `${igreja.endereco.rua} — ${igreja.endereco.bairro}, ${igreja.endereco.cidade}/${igreja.endereco.estado} — CEP ${igreja.endereco.cep}`;
+const domingo = cultos.find((c) => c.destaque) ?? cultos[0];
+---
+
+<Base
+  titulo="Visite-nos"
+  descricao="Como chegar à Igreja de Cristo em Itu, o que esperar no primeiro domingo e acessibilidade."
+>
+  <section class="relative overflow-hidden bg-navy text-white">
+    <div class="pattern-cross absolute inset-0 opacity-50"></div>
+    <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+      <p class="text-xs uppercase tracking-[0.2em] text-gold">Portas abertas · recepção e comunhão</p>
+      <h1 class="mt-4 max-w-2xl font-display text-4xl leading-tight text-gold sm:text-5xl">
+        Venha nos visitar
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-white/85">
+        Não precisa avisar, nem se vestir de um jeito especial. Chegue às 9h15, tome um café
+        com a gente e participe do culto às 10h.
+      </p>
+      <p class="mt-5 max-w-xl border-l-2 border-gold/50 pl-4 font-display text-lg italic text-white/80">
+        “Alegrei-me quando me disseram: Vamos à Casa do Senhor.”
+        <span class="mt-1 block font-sans text-xs uppercase not-italic tracking-[0.2em] text-white/50">Salmo 122:1</span>
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={igreja.mapa.google} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-semibold text-navy-deep hover:bg-gold-dark">
+          <Icone nome="pin" tamanho="h-4 w-4" /> Abrir no Google Maps
+        </a>
+        <a href={igreja.mapa.waze} target="_blank" rel="noopener" class="rounded-full border border-white/30 px-6 py-3 font-semibold hover:border-gold hover:text-gold">
+          Abrir no Waze
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Informações rápidas -->
+  <section class="border-b border-navy/10 bg-white">
+    <div class="mx-auto grid max-w-6xl gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6">
+      <div class="flex items-start gap-3">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream text-leaf"><Icone nome="horario" /></span>
+        <div>
+          <p class="text-xs uppercase tracking-[0.15em] text-ink/50">Reunião principal</p>
+          <p class="font-semibold text-navy">Domingo, 10h</p>
+          <p class="text-xs text-ink/60">Portões a partir das 9h15</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream text-leaf"><Icone nome="pin" /></span>
+        <div>
+          <p class="text-xs uppercase tracking-[0.15em] text-ink/50">Nosso endereço</p>
+          <p class="font-semibold text-navy">Jd. Paraíso II</p>
+          <p class="text-xs text-ink/60">Itu/SP — CEP 13304-360</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cream text-leaf"><Icone nome="telefone" /></span>
+        <div>
+          <p class="text-xs uppercase tracking-[0.15em] text-ink/50">Atendimento</p>
+          <a class="font-semibold text-navy hover:underline" href={`tel:+55${igreja.telefone.replace(/\D/g, "")}`}>{igreja.telefone}</a>
+          <p class="text-xs text-ink/60">Telefone fixo, sem WhatsApp</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Onde estamos -->
+  <section class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1fr_1.1fr] md:py-20">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Endereço e acesso</p>
+      <h2 class="mt-3 font-display text-3xl text-navy">Onde estamos</h2>
+      <p class="mt-4 text-ink/75">{endereco}</p>
+      <p class="mt-3 text-sm text-ink/60">
+        Localização de fácil acesso para toda a região de Itu e municípios vizinhos.
+      </p>
+
+      <dl class="mt-8 space-y-5 text-sm">
+        <div>
+          <dt class="font-semibold uppercase tracking-[0.15em] text-leaf">Culto de domingo</dt>
+          <dd class="mt-1 text-ink/75">10h · portões a partir das 9h15 · cerca de 1h30 de duração</dd>
+        </div>
+        <div>
+          <dt class="font-semibold uppercase tracking-[0.15em] text-leaf">Outros encontros</dt>
+          <dd class="mt-1 space-y-1 text-ink/75">
+            {
+              cultos
+                .filter((c) => !c.destaque)
+                .map((c) => (
+                  <p>{c.dia}, {c.horario} — {c.titulo}</p>
+                ))
+            }
+          </dd>
+        </div>
+        <div>
+          <dt class="font-semibold uppercase tracking-[0.15em] text-leaf">Contato</dt>
+          <dd class="mt-1 text-ink/75">
+            <a class="hover:text-navy" href={`tel:+55${igreja.telefone.replace(/\D/g, "")}`}>{igreja.telefone}</a>
+            <br />
+            <a class="hover:text-navy" href={`mailto:${igreja.email}`}>{igreja.email}</a>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={igreja.mapa.google} target="_blank" rel="noopener" class="rounded-full bg-navy px-5 py-3 font-semibold text-white hover:bg-brand">
+          Traçar rota
+        </a>
+        <a href="#avisar-visita" class="rounded-full border border-navy/20 px-5 py-3 font-semibold text-navy hover:border-navy">
+          Avisar minha visita
+        </a>
+      </div>
+    </div>
+
+    <div class="overflow-hidden rounded-3xl border border-navy/10 shadow-lg">
+      <iframe
+        src={igreja.mapa.embed}
+        title="Mapa com a localização da Igreja de Cristo em Itu"
+        class="h-80 w-full md:h-[460px]"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- Primeira visita -->
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid gap-8 md:grid-cols-[1fr_1.1fr] md:items-center">
+        <img
+          src="/images/comunidade.jpg"
+          alt="Pessoas conversando após o culto, com café na mão"
+          width="1248"
+          height="832"
+          class="aspect-[4/3] w-full rounded-3xl object-cover shadow-lg"
+          loading="lazy"
+        />
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Primeira vez conosco?</p>
+          <h2 class="mt-3 font-display text-3xl text-navy sm:text-4xl">O que você precisa saber</h2>
+          <p class="mt-3 text-ink/70">
+            Sabemos que visitar uma igreja nova gera dúvidas. Nossa congregação preza pela
+            simplicidade, pela paz e pelo acolhimento transparente.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2">
+        {
+          primeiraVisita.map((item) => (
+            <article class="rounded-2xl border border-navy/10 bg-cream p-6">
+              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">{item.detalhe}</p>
+              <h3 class="mt-2 font-display text-lg text-navy">{item.titulo}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink/70">{item.texto}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Como chegar -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Fácil acesso</p>
+      <h2 class="mt-3 font-display text-3xl text-navy sm:text-4xl">Como chegar à igreja</h2>
+      <p class="mt-3 text-ink/70">
+        Estacionamento livre nas imediações, transporte público por perto e entrada acessível.
+        Se tiver dúvida no trajeto, ligue para a secretaria.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        acesso.map((item) => (
+          <div class="rounded-2xl border border-navy/10 bg-white p-6">
+            <span class="grid h-10 w-10 place-items-center rounded-xl bg-cream text-leaf">
+              <Icone nome={item.icone} tamanho="h-5 w-5" />
+            </span>
+            <h3 class="mt-4 font-display text-base text-navy">{item.titulo}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-ink/70">{item.texto}</p>
+          </div>
+        ))
+      }
+      <div class="flex flex-col justify-center rounded-2xl border border-gold/40 bg-gold/10 p-6">
+        <h3 class="font-display text-base text-navy">Precisa de orientação no trajeto?</h3>
+        <p class="mt-1 text-sm text-ink/70">
+          Ligue com antecedência para <a class="font-semibold text-navy hover:underline" href={`tel:+55${igreja.telefone.replace(/\D/g, "")}`}>{igreja.telefone}</a> e combinamos o apoio na chegada.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programação -->
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="font-display text-3xl text-navy sm:text-4xl">Programação aberta à comunidade</h2>
+      <p class="mt-3 max-w-2xl text-ink/70">
+        Participe do culto dominical ou entre em um dos grupos de estudo durante a semana.
+      </p>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <article class="rounded-3xl bg-navy p-7 text-white">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-gold">Domingo · 10h</p>
+          <h3 class="mt-2 font-display text-2xl text-white">Culto de adoração e ensino</h3>
+          <p class="mt-2 text-sm text-white/80">
+            Nosso encontro congregacional, com louvor, oração, memorial da Ceia do Senhor e
+            pregação da Palavra.
+          </p>
+          <ul class="mt-4 space-y-1 text-sm text-white/65">
+            <li>Duração aproximada: {domingo.duracao}</li>
+            <li>Aberto a todas as idades, famílias e convidados</li>
+            <li>Portões às 9h15, com café e recepção</li>
+          </ul>
+        </article>
+
+        <article class="rounded-3xl border border-navy/10 bg-cream p-7">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-leaf">Durante a semana</p>
+          <h3 class="mt-2 font-display text-2xl text-navy">Encontros nos lares e estudo bíblico</h3>
+          <p class="mt-2 text-sm text-ink/70">
+            Pequenos grupos espalhados por Itu e região, para partilha, oração e aprofundamento
+            das Escrituras.
+          </p>
+          <p class="mt-4 rounded-xl bg-white px-4 py-3 text-sm text-ink/65">
+            Datas e endereços a confirmar com a liderança. Fale com a secretaria para encontrar
+            o grupo mais próximo.
+          </p>
+          <a href="/cultos" class="mt-5 inline-flex items-center gap-2 font-semibold text-navy hover:text-brand">
+            Ver todos os horários
+            <Icone nome="seta" tamanho="h-4 w-4" />
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Avisar visita -->
+  <section id="avisar-visita" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="grid gap-8 rounded-3xl bg-navy p-7 text-white sm:p-10 md:grid-cols-[1fr_1.1fr]">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Planeje sua visita</p>
+        <h2 class="mt-3 font-display text-3xl text-gold">Quer que alguém te espere?</h2>
+        <p class="mt-3 text-white/80">
+          Se quiser, avise quando pretende vir. A recepção fica sabendo, recebe você à porta e
+          ajuda com o que precisar.
+        </p>
+        <ul class="mt-6 space-y-2 text-sm text-white/70">
+          <li class="flex gap-2"><Icone nome="check" tamanho="mt-0.5 h-4 w-4 shrink-0 text-gold" /> Recepção personalizada, sem exposição</li>
+          <li class="flex gap-2"><Icone nome="check" tamanho="mt-0.5 h-4 w-4 shrink-0 text-gold" /> Apoio se você vier com crianças ou idosos</li>
+          <li class="flex gap-2"><Icone nome="check" tamanho="mt-0.5 h-4 w-4 shrink-0 text-gold" /> Seus dados ficam em sigilo</li>
+        </ul>
+        <p class="mt-6 text-sm text-white/60">
+          Prefere falar direto? Ligue para {igreja.telefone}.
+        </p>
+      </div>
+
+      <form
+        class="space-y-4 rounded-2xl bg-white/5 p-6"
+        action="https://formspree.io/f/SEU-CODIGO"
+        method="POST"
+        data-formulario
+        data-contato-email={igreja.email}
+      >
+        <input type="hidden" name="_subject" value="Aviso de visita pelo site" />
+        <label class="block">
+          <span class="text-sm font-semibold text-white/90">Seu nome *</span>
+          <input type="text" name="nome" required autocomplete="name" class="mt-2 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-gold" />
+        </label>
+        <label class="block">
+          <span class="text-sm font-semibold text-white/90">Telefone ou e-mail *</span>
+          <input type="text" name="contato" required class="mt-2 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-gold" />
+        </label>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block">
+            <span class="text-sm font-semibold text-white/90">Data prevista</span>
+            <input type="date" name="data" class="mt-2 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white focus:border-gold" />
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold text-white/90">Quantas pessoas</span>
+            <select name="acompanhantes" class="mt-2 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white focus:border-gold">
+              <option>Irei sozinho(a)</option>
+              <option>2 pessoas</option>
+              <option>3 a 4 pessoas</option>
+              <option>5 ou mais pessoas</option>
+            </select>
+          </label>
+        </div>
+        <label class="block">
+          <span class="text-sm font-semibold text-white/90">Alguma dúvida ou necessidade? (opcional)</span>
+          <textarea name="observacoes" rows="3" class="mt-2 w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/40 focus:border-gold"></textarea>
+        </label>
+        <label class="flex items-start gap-3 text-xs text-white/60">
+          <input type="checkbox" name="consentimento" required class="mt-0.5 h-4 w-4" />
+          <span>Autorizo o contato apenas sobre esta visita, conforme a LGPD.</span>
+        </label>
+        <p data-aviso class="hidden rounded-xl bg-gold/20 px-4 py-3 text-sm text-white"></p>
+        <button type="submit" class="w-full rounded-full bg-gold px-6 py-3 font-semibold text-navy-deep transition hover:bg-gold-dark">
+          Confirmar minha visita
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Dúvidas -->
+  <section class="mx-auto max-w-4xl px-4 pb-16 sm:px-6 md:pb-24">
+    <h2 class="font-display text-3xl text-navy sm:text-4xl">Perguntas frequentes</h2>
+    <div class="mt-6 divide-y divide-navy/10 rounded-2xl border border-navy/10 bg-white">
+      {
+        duvidas.map((item) => (
+          <details class="group px-6 py-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-navy">
+              {item.pergunta}
+              <span class="text-gold transition group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-ink/70">{item.resposta}</p>
+          </details>
+        ))
+      }
+    </div>
+
+    <div class="mt-12 rounded-3xl bg-navy-deep px-6 py-10 text-center text-white sm:px-10">
+      <p class="mx-auto max-w-xl font-display text-2xl italic text-white/90">
+        “Onde dois ou três estiverem reunidos em meu nome, ali estou eu no meio deles.”
+      </p>
+      <p class="mt-2 text-xs uppercase tracking-[0.2em] text-gold">Mateus 18:20</p>
+      <p class="mx-auto mt-4 max-w-lg text-sm text-white/70">
+        As portas e os corações da Igreja de Cristo em Itu estão abertos para você e sua família.
+      </p>
+      <a href={igreja.mapa.google} target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-semibold text-navy-deep hover:bg-gold-dark">
+        <Icone nome="pin" tamanho="h-4 w-4" /> Ver rota no mapa
+      </a>
+    </div>
+  </section>
+
+  <script>
+    // Mesmo aviso usado no Contato: enquanto o formulário não estiver ligado ao
+    // Formspree, oferece o e-mail da igreja para ninguém ficar sem resposta.
+    const formularios = document.querySelectorAll<HTMLFormElement>("[data-formulario]");
+
+    formularios.forEach((form) => {
+      const aviso = form.querySelector<HTMLElement>("[data-aviso]");
+      form.addEventListener("submit", (evento) => {
+        const acao = form.getAttribute("action") ?? "";
+        if (acao.includes("SEU-CODIGO")) {
+          evento.preventDefault();
+          if (aviso) {
+            const email = form.dataset.contatoEmail ?? "";
+            aviso.innerHTML = `O envio pelo site ainda está sendo configurado. Por favor, escreva para <a class="underline" href="mailto:${email}">${email}</a> — respondemos em até dois dias úteis.`;
+            aviso.classList.remove("hidden");
+            aviso.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      });
+    });
+  </script>
+</Base>

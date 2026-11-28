@@ -1,0 +1,12 @@
+# dependências
+node_modules/
+
+# resultado da construção do site
+dist/
+.astro/
+
+# logs e arquivos locais
+*.log
+.env
+.env.*
+.DS_Store

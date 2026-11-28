@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* ===========================================================
+   Paleta e fontes do site
+   (cores tiradas do logo e do banner da igreja)
+   =========================================================== */
+@theme {
+  --color-navy: #0a2d87;
+  --color-navy-deep: #071f5e;
+  --color-brand: #293580;
+  --color-gold: #ebba5d;
+  --color-gold-dark: #c99a3e;
+  --color-leaf: #219d2d;
+  --color-leaf-soft: #8ec196;
+  --color-cream: #faf8ff;
+  --color-ink: #1f2430;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Foco visível para quem navega pelo teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* Faixa decorativa usada no topo das páginas internas */
+.pattern-cross {
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}

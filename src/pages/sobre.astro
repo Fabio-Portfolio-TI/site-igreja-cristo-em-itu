@@ -1,0 +1,289 @@
+---
+import Base from "../layouts/Base.astro";
+import Icone from "../components/Icone.astro";
+import {
+  igreja,
+  historia,
+  missao,
+  visao,
+  valores,
+  lideranca,
+  pilares,
+  ministerios,
+  galeria,
+} from "../data/conteudo.js";
+---
+
+<Base
+  titulo="Sobre nós"
+  descricao="Conheça a história, a missão, a visão e a liderança da Igreja de Cristo em Itu."
+>
+  <section class="relative overflow-hidden bg-navy text-white">
+    <div class="pattern-cross absolute inset-0 opacity-50"></div>
+    <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+      <p class="text-xs uppercase tracking-[0.2em] text-gold">Sobre nós</p>
+      <h1 class="mt-4 max-w-2xl font-display text-4xl leading-tight text-gold sm:text-5xl">
+        Quem somos e no que acreditamos
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-white/85">
+        Uma igreja simples, que ama a Palavra de Deus e as pessoas de Itu.
+      </p>
+      <p class="mt-6 max-w-xl border-l-2 border-gold/50 pl-4 font-display text-lg italic text-white/80">
+        “Oh! Como é bom e como é suave que os irmãos vivam em união.”
+        <span class="mt-1 block font-sans text-xs uppercase not-italic tracking-[0.2em] text-white/50">
+          Salmo 133:1 · Comunidade bíblica em Itu
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <!-- História -->
+  <section id="historia" class="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1.2fr_1fr] md:py-20">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Nossa história</p>
+      <h2 class="mt-3 font-display text-3xl text-navy">Uma trajetória de fé em Itu</h2>
+      <div class="mt-5 space-y-4 text-ink/75">
+        {historia.map((paragrafo) => <p>{paragrafo}</p>)}
+      </div>
+
+      <dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+        <div class="rounded-2xl border border-navy/10 bg-white p-4">
+          <dt class="text-xs uppercase tracking-[0.15em] text-ink/50">Culto principal</dt>
+          <dd class="mt-1 font-display text-lg text-navy">Domingo, 10h</dd>
+        </div>
+        <div class="rounded-2xl border border-navy/10 bg-white p-4">
+          <dt class="text-xs uppercase tracking-[0.15em] text-ink/50">Bairro</dt>
+          <dd class="mt-1 font-display text-lg text-navy">Jd. Paraíso II</dd>
+        </div>
+        <div class="rounded-2xl border border-navy/10 bg-white p-4">
+          <dt class="text-xs uppercase tracking-[0.15em] text-ink/50">Desde</dt>
+          <dd class="mt-1 font-display text-lg text-navy">Itu/SP</dd>
+        </div>
+      </dl>
+    </div>
+
+    <figure>
+      <img
+        src="/images/fachada.jpg"
+        alt="Fachada da igreja em um fim de tarde"
+        width="1184"
+        height="880"
+        class="aspect-4/3 w-full rounded-3xl object-cover shadow-lg"
+      />
+      <figcaption class="mt-3 text-xs text-ink/50">
+        Imagem ilustrativa — será substituída por fotos reais da igreja.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Pilares -->
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Identidade</p>
+        <h2 class="mt-3 font-display text-3xl text-navy sm:text-4xl">Pilares da nossa fé</h2>
+        <p class="mt-3 text-ink/70">
+          Três compromissos simples que sustentam tudo o que fazemos como igreja.
+        </p>
+      </div>
+
+      <div class="mt-9 grid gap-5 md:grid-cols-3">
+        {
+          pilares.map((pilar) => (
+            <article class="rounded-3xl border border-navy/10 bg-cream p-7">
+              <span class="grid h-12 w-12 place-items-center rounded-2xl bg-navy text-gold">
+                <Icone nome={pilar.icone} tamanho="h-6 w-6" />
+              </span>
+              <h3 class="mt-5 font-display text-xl text-navy">{pilar.titulo}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink/70">{pilar.texto}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Missão e visão -->
+  <section id="missao" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="grid gap-6 md:grid-cols-2">
+      <div class="rounded-3xl bg-navy p-8 text-white">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Missão</p>
+        <p class="mt-4 font-display text-2xl leading-snug">{missao}</p>
+        <ul class="mt-6 space-y-2 text-sm text-white/70">
+          <li class="flex gap-2"><Icone nome="check" tamanho="mt-0.5 h-4 w-4 shrink-0 text-gold" /> Conhecer Jesus e falar dele com simplicidade</li>
+          <li class="flex gap-2"><Icone nome="check" tamanho="mt-0.5 h-4 w-4 shrink-0 text-gold" /> Crescer em comunhão, nos lares e nos cultos</li>
+          <li class="flex gap-2"><Icone nome="check" tamanho="mt-0.5 h-4 w-4 shrink-0 text-gold" /> Servir a cidade com amor prático</li>
+        </ul>
+      </div>
+      <div class="rounded-3xl border border-navy/10 bg-white p-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Visão</p>
+        <p class="mt-4 font-display text-2xl leading-snug text-navy">{visao}</p>
+        <ul class="mt-6 space-y-2 text-sm text-ink/70">
+          <li class="flex gap-2"><Icone nome="check" tamanho="mt-0.5 h-4 w-4 shrink-0 text-leaf" /> Ser uma igreja acolhedora para todas as idades</li>
+          <li class="flex gap-2"><Icone nome="check" tamanho="mt-0.5 h-4 w-4 shrink-0 text-leaf" /> Formar discípulos que vivem a fé na rotina</li>
+          <li class="flex gap-2"><Icone nome="check" tamanho="mt-0.5 h-4 w-4 shrink-0 text-leaf" /> Estar presente na vida de Itu e região</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valores -->
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <h2 class="font-display text-3xl text-navy sm:text-4xl">Nossos valores</h2>
+      <p class="mt-3 max-w-2xl text-ink/70">
+        Não são slogans de parede: é como tentamos viver quando nos reunimos e quando voltamos
+        para casa.
+      </p>
+      <div class="mt-8 grid gap-5 sm:grid-cols-2">
+        {
+          valores.map((valor, i) => (
+            <div class="flex gap-4 rounded-2xl border border-navy/10 bg-cream p-6">
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gold/20 font-display text-lg text-navy">
+                {i + 1}
+              </span>
+              <div>
+                <h3 class="font-display text-lg text-navy">{valor.titulo}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-ink/70">{valor.texto}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Ministérios -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Serviço</p>
+      <h2 class="mt-3 font-display text-3xl text-navy sm:text-4xl">Ministérios e frentes</h2>
+      <p class="mt-3 text-ink/70">
+        Cada pessoa tem um jeito de servir. Estas são as frentes que hoje organizam a vida da
+        igreja.
+      </p>
+    </div>
+
+    <div class="mt-9 grid gap-5 sm:grid-cols-2">
+      {
+        ministerios.map((item) => (
+          <article class="grid overflow-hidden rounded-2xl border border-navy/10 bg-white sm:grid-cols-[0.9fr_1.1fr]">
+            <img
+              src={item.imagem}
+              alt={item.alt}
+              width="1184"
+              height="880"
+              class="h-40 w-full object-cover sm:h-full"
+              loading="lazy"
+            />
+            <div class="p-5">
+              <h3 class="font-display text-lg text-navy">{item.titulo}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink/70">{item.texto}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Liderança -->
+  <section id="lideranca" class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Liderança</p>
+      <h2 class="mt-3 font-display text-3xl text-navy sm:text-4xl">Quem caminha com a gente</h2>
+      <p class="mt-3 max-w-2xl text-ink/70">
+        Pessoas que servem à igreja no dia a dia — no ensino, no louvor, no cuidado e na recepção.
+        Os nomes abaixo são provisórios até a liderança confirmar a lista.
+      </p>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          lideranca.map((pessoa) => (
+            <div class="rounded-2xl border border-navy/10 bg-cream p-6">
+              <div class="grid h-14 w-14 place-items-center rounded-full bg-navy font-display text-xl text-gold">
+                {pessoa.nome
+                  .split(" ")
+                  .map((n) => n[0])
+                  .slice(0, 2)
+                  .join("")}
+              </div>
+              <h3 class="mt-4 font-display text-lg text-navy">{pessoa.nome}</h3>
+              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">
+                {pessoa.funcao}
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-ink/70">{pessoa.bio}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 flex flex-col gap-4 rounded-3xl border border-navy/10 bg-white p-7 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-start gap-4">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-leaf/10 text-leaf">
+            <Icone nome="coracao" tamanho="h-5 w-5" />
+          </span>
+          <div>
+            <h3 class="font-display text-xl text-navy">Precisa de aconselhamento ou oração?</h3>
+            <p class="mt-1 text-sm text-ink/70">
+              Fale com a liderança com liberdade. Pedidos de oração são tratados com sigilo.
+            </p>
+          </div>
+        </div>
+        <a href="/contato" class="shrink-0 rounded-full bg-navy px-6 py-3 text-center font-semibold text-white transition hover:bg-brand">
+          Falar com a liderança
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria -->
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">Memorial</p>
+        <h2 class="mt-3 font-display text-3xl text-navy sm:text-4xl">A congregação em imagens</h2>
+      </div>
+      <p class="max-w-sm text-sm text-ink/55">
+        Celebração, louvor e serviço — fotos ilustrativas até chegarem as reais.
+      </p>
+    </div>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        galeria.map((foto) => (
+          <figure class="group relative overflow-hidden rounded-2xl">
+            <img
+              src={foto.imagem}
+              alt={foto.alt}
+              width="1184"
+              height="880"
+              class="aspect-square w-full object-cover transition duration-500 group-hover:scale-105"
+              loading="lazy"
+            />
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-deep/85 to-transparent px-4 pb-3 pt-10 text-sm font-semibold text-white">
+              {foto.legenda}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+    <div class="rounded-3xl bg-navy px-6 py-10 text-center text-white sm:px-10">
+      <h2 class="font-display text-3xl text-gold">Venha nos conhecer</h2>
+      <p class="mx-auto mt-3 max-w-xl text-white/80">
+        O melhor jeito de saber como é a igreja é passar um domingo com a gente. Os portões
+        abrem às 9h15.
+      </p>
+      <div class="mt-7 flex flex-wrap justify-center gap-3">
+        <a href="/visite" class="rounded-full bg-gold px-6 py-3 font-semibold text-navy-deep hover:bg-gold-dark">
+          Planeje sua visita
+        </a>
+        <a href="/contato" class="rounded-full border border-white/30 px-6 py-3 font-semibold hover:border-gold hover:text-gold">
+          Falar com a igreja
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
