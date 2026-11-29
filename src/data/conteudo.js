@@ -11,7 +11,7 @@ export const igreja = {
   nome: "Igreja de Cristo em Itu",
   slogan: "Uma igreja acolhedora",
   resumo:
-    "Somos uma família cristã semeando o amor de Deus em Itu, região e no mundo.",
+    "Uma igreja simples, que ama a Palavra e as pessoas de Itu.",
   endereco: {
     rua: "Avenida Wolko Orni Yedlin, s/n",
     bairro: "Jardim Paraíso II",
